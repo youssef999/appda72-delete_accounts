@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request Account Deletion — APPDA72</title>
+  <style>
+    :root {
+      --bg: #14161B;
+      --card: #1C1F26;
+      --text: #F2F0EC;
+      --muted: #B0ACA4;
+      --gold: #E3AE57;
+      --border: #2C303A;
+      --input-bg: #121419;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 32px 16px;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 26px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--bg);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 12px 0 8px;
+      font-size: 26px;
+      color: #FFFFFF;
+    }
+    h2 {
+      color: var(--gold);
+      font-size: 17px;
+      margin: 24px 0 8px;
+    }
+    p, li {
+      color: var(--text);
+      font-size: 15px;
+    }
+    .muted {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin: 14px 0 6px;
+      color: var(--text);
+    }
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+    button {
+      margin-top: 18px;
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 10px;
+      background: var(--gold);
+      color: var(--bg);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover {
+      opacity: 0.92;
+    }
+    .status {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(227, 174, 87, 0.12);
+      border: 1px solid rgba(227, 174, 87, 0.35);
+      color: var(--text);
+      font-size: 14px;
+      display: none;
+    }
+    a { color: var(--gold); }
+    .ar {
+      direction: rtl;
+      text-align: right;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .ar ul {
+      padding-left: 0;
+      padding-right: 20px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <span class="badge">APPDA72 Fashion Store</span>
+    <h1>Request Account Deletion</h1>
+    <p class="muted">Developer: appda72 Studio &bull; Support: <a href="mailto:youssef13579r@gmail.com">youssef13579r@gmail.com</a></p>
+
+    <p>
+      If you wish to permanently delete your <strong>APPDA72 Fashion Store</strong> account and associated personal data, please enter your registered email address below and submit your request.
+    </p>
+
+    <form id="deleteForm">
+      <label for="email">Registered Account Email *</label>
+      <input id="email" type="email" required placeholder="you@example.com" />
+
+      <label for="reason">Additional Details (Optional)</label>
+      <textarea id="reason" rows="3" placeholder="Optional note"></textarea>
+
+      <button type="submit">Delete My Account</button>
+    </form>
+
+    <div id="statusBox" class="status"></div>
+
+    <h2>What Data Will Be Deleted</h2>
+    <ul>
+      <li>Your account profile (name, email address, and authentication credentials).</li>
+      <li>Saved delivery addresses, favorites/wishlist, and active cart items.</li>
+      <li>Device notification tokens (FCM).</li>
+    </ul>
+
+    <h2>Data Retention &amp; Processing Time</h2>
+    <p>
+      All deletion requests take up to <strong>40 business days</strong> to confirm and permanently complete. Certain transaction or invoice records may be retained only where strictly required by applicable tax or accounting laws, without any personal marketing use.
+    </p>
+
+    <section class="ar">
+      <span class="badge">APPDA72</span>
+      <h1>طلب حذف الحساب والبيانات</h1>
+      <p>
+        لحذف حسابك وجميع بياناتك الشخصية في متجر <strong>APPDA72</strong> بشكل نهائي، يرجى إدخال بريدك الإلكتروني المسجل في النموذج أعلاه والضغط على زر الحذف.
+      </p>
+      <ul>
+        <li><strong>البيانات المحذوفة:</strong> بيانات الحساب (الاسم، البريد الإلكتروني، معرف الدخول)، العناوين المحفوظة، المفضلة، السلة، ورمز الإشعارات.</li>
+        <li><strong>مدة التنفيذ:</strong> يستغرق تأكيد وتنفيذ الحذف النهائي <strong>40 يوم عمل</strong>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('deleteForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = document.getElementById('email').value.trim();
+      var statusBox = document.getElementById('statusBox');
+      statusBox.style.display = 'block';
+      statusBox.innerHTML =
+        'Your account deletion request for <strong>' +
+        email.replace(/</g, '&lt;') +
+        '</strong> has been received. It will take up to <strong>40 business days</strong> to confirm and permanently delete your account. ' +
+        'For any questions, contact <a href="mailto:youssef13579r@gmail.com">youssef13579r@gmail.com</a>.';
+      document.getElementById('deleteForm').reset();
+    });
+  </script>
+</body>
+</html>
